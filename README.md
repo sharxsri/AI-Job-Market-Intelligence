@@ -71,3 +71,7 @@ AI_Job_Market_Intelligence/
 Source: Global AI Job Market and Salary Trends 2025 (Kaggle).
 
 Dataset used for educational and analytical purposes.
+
+## Dashboard Preview
+
+![AI Job Market Intelligence Dashboard](powerbi/screenshots/dashboardai.png)
