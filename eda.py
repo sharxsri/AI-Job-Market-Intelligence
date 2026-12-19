@@ -1,4 +1,4 @@
-
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # Load cleaned dataset
@@ -100,3 +100,22 @@ print(
         ["salary_currency", "salary_usd", "salary_local", "conversion_ratio"]
     ].head(15).to_string(index=False)
 )
+# Load cleaned dataset
+df = pd.read_csv("data/processed/ai_jobs_cleaned.csv")
+
+# Average salary by experience level
+salary_data = df.groupby("experience_level")["salary_usd"].mean()
+
+# Create graph
+plt.figure(figsize=(9, 5))
+salary_data.plot(kind="bar")
+
+plt.title("Average AI Job Salary by Experience Level")
+plt.xlabel("Experience Level")
+plt.ylabel("Average Salary (USD)")
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+# Save graph
+plt.savefig("salary_by_experience.png", dpi=300)
+plt.show()
