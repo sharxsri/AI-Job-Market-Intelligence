@@ -1,0 +1,19 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Sensitive configuration
+.env
+*.pem
+
+# Dataset files
+data/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Editor settings
+.vscode/
