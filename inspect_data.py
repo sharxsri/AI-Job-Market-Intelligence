@@ -1,14 +1,11 @@
-
 import pandas as pd
 from pathlib import Path
 
-# Dataset locations
 DATA_FOLDER = Path("data")
 
 file1 = DATA_FOLDER / "ai_job_dataset.csv"
 file2 = DATA_FOLDER / "ai_job_dataset1.csv"
 
-# Load datasets
 df1 = pd.read_csv(file1)
 df2 = pd.read_csv(file2)
 
@@ -17,7 +14,6 @@ datasets = {
     "Dataset 2": df2
 }
 
-# Inspect each dataset
 for name, df in datasets.items():
 
     print("\n" + "=" * 60)

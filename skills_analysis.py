@@ -8,12 +8,10 @@ df = pd.read_csv("data/processed/ai_jobs_cleaned.csv")
 print(df.columns.tolist())
 print(df.head())
 
-# Convert skill strings into lists
 df["skill_list"] = df["required_skills"].fillna("").apply(
     lambda x: [skill.strip() for skill in x.split(",") if skill.strip()]
 )
 
-# Count individual skills
 skill_counts = Counter()
 
 for skills in df["skill_list"]:
@@ -21,7 +19,6 @@ for skills in df["skill_list"]:
 
 print("\nTOP 10 SKILL COMBINATIONS")
 
-# Count pairs of skills appearing together
 pair_counts = Counter()
 
 for skills in df["skill_list"]:
@@ -36,13 +33,11 @@ print(df["skill_list"].apply(len).mean())
 
 print("\nSKILL ANALYSIS COMPLETED")
 
-# Get top 10 most frequent skills
 top_skills = skill_counts.most_common(10)
 
 skills = [item[0] for item in top_skills]
 counts = [item[1] for item in top_skills]
 
-# Create horizontal bar chart
 plt.figure(figsize=(10, 6))
 plt.barh(skills, counts)
 
